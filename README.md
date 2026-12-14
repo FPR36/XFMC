@@ -1,3 +1,55 @@
+# XFMC 3.81 Released
+
+We are pleased to announce the release of **XFMC 3.81** for X-Plane.
+
+This update focuses on bug fixes and VNAV descent improvements. Several issues reported by users and discovered during testing have been corrected.
+
+## Changes in XFMC 3.81
+
+### Climb Angle Limiter Fixed
+A long-standing issue in the climb angle limiter has been corrected. In many situations the limiter (typically around 12 degrees) was not functioning as intended. This has now been resolved.
+
+### Go-Around / Second Approach Fix
+During a Go-Around, not all glide slope related variables were properly reset. As a result, a second approach could fail to capture or track the glide slope correctly. All affected variables are now reset correctly and subsequent approaches operate as expected.
+
+### Restriction Input Crash Fixed
+An input validation issue could cause X-Plane to crash when entering certain altitude restrictions without the required separator.
+
+Example:
+
+`/1000012000`
+
+instead of the correct format with a separator.
+
+While this was clearly invalid input, XFMC should never allow such an entry to crash the simulator. Additional validation has been added and the problem has been fixed.
+
+### VNAV Descent Improvements
+Two bugs were identified in the VNAV descent logic. While VNAV often appeared to work correctly, the internal calculations did not always follow the intended design. Both issues have been corrected.
+
+In addition, a new method has been implemented to improve descent planning for flight plans containing multiple **ABOVE**, **BETWEEN**, and **BELOW** altitude restrictions.
+
+Traditionally there are two possible ways to solve this problem:
+
+**Method A - Forward Looking**
+
+The system looks ahead to upcoming legs and dynamically adjusts the required vertical speed to ensure the next restriction can be met.
+
+**Method B - Backward Calculation (Tau Solver)**
+
+Starting from the landing point as a pivot, the system works backwards through the flight plan and restrictions, calculating an optimized descent path that allows a smooth continuous descent without unnecessary level-offs.
+
+XFMC now first attempts to solve the descent profile using the new **Tau Solver** method. If no valid solution exists, or if the flight plan does not contain restrictions requiring this calculation, XFMC automatically falls back to the existing vertical speed calculation logic.
+
+This provides improved handling of complex descent profiles while maintaining compatibility with simpler procedures.
+
+## XFMC CDU 1.21
+
+A small update has also been released for the Android CDU application:
+
+- Improved handling when deleting old track files.
+- Minor housekeeping and stability improvements.
+
+==============================================================================================
 XFMC 3.80 Update
 
 This update introduces major improvements to both Autoland and Hold functionality.
