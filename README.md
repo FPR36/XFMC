@@ -41,6 +41,7 @@ Starting from the landing point as a pivot, the system works backwards through t
 XFMC now first attempts to solve the descent profile using the new **Tau Solver** method. If no valid solution exists, or if the flight plan does not contain restrictions requiring this calculation, XFMC automatically falls back to the existing vertical speed calculation logic.
 
 This provides improved handling of complex descent profiles while maintaining compatibility with simpler procedures.
+<img width="1491" height="621" alt="afbeelding" src="https://github.com/user-attachments/assets/ac5aae94-ed8f-422b-81f4-3a0a2f8f479b" />
 
 ## XFMC CDU 1.21
 
